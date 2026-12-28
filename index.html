@@ -611,7 +611,7 @@ function calcScore(g){
 }
 function histEmoji(g){return g.hist.map(function(x){return x==='W'?'\ud83d\udfe9':x==='L'?'\ud83d\udfe5':x==='D'?'\ud83d\udfe8':'\u2b1c'}).join('')}
 function shareText(g){
- var r=g.result,s='\ud83c\udca1 \ud799 \uc2a4\ud14c\uc774 \u00b7 \ub370\ube14\uc2a4 \ud50c\ub79c \uce74\ub4dc \uac8c\uc784 \ud574\ubcf4\uae30\n';
+ var r=g.result,s='\ud83c\udca1 \ud79b \uc2a4\ud14c\uc774 \u00b7 \ub370\ube14\uc2a4 \ud50c\ub79c \uce74\ub4dc \uac8c\uc784 \ud574\ubcf4\uae30\n';
  s+='[AI '+(g.n-1)+'\uba85 \u00b7 '+(g.rule==='classic'?'\ubc29\uc1a1\uc2dd':'\ube60\ub978 \ud310')+'] '+(r.place===1?'\ud83c\udfc6 1\uc704!':r.place+'\uc704')+' \u00b7 \uce69 '+r.chips+'\uac1c \u00b7 '+g.round+'\ub77c\uc6b4\ub4dc\n';
  var hs=histEmoji(g);s+=(hs.length>60?hs.slice(0,60)+'\u2026':hs)+'\n';
  s+=(g.practice?'\uc5f0\uc2b5 \ud310':fmtN(r.score)+'\uc810'+(r.place===1&&g.streakNow>1?' \u00b7 '+g.streakNow+'\uc5f0\uc2b9 \ud83d\udd25':''))+'\n'+URL_;
@@ -722,10 +722,10 @@ $('subBtn').onclick=function(){doSubmit(G)};
 $('shareBtn').onclick=function(){if(!G||!G.result)return;var t=shareText(G);if(window.HubKit)HubKit.share(t,$('shareBtn'));else if(navigator.clipboard)navigator.clipboard.writeText(t)};
 function theme(){var d=ls('hs_dark');if(d===null)d=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;document.body.classList.toggle('dark',!!d);$('darkBtn').textContent=d?'\u2600\ufe0f':'\ud83c\udf19'}
 $('darkBtn').onclick=function(){ls('hs_dark',!document.body.classList.contains('dark'));theme()};
-if(window.HubKit)HubKit.init({site:TEST?'_test':'hit-stay',order:'desc',unit:'\uc810',name:'\ud799 \uc2a4\ud14c\uc774'});
+if(window.HubKit)HubKit.init({site:TEST?'_test':'hit-stay',order:'desc',unit:'\uc810',name:'\ud79b \uc2a4\ud14c\uc774'});
 loadSC();theme();syncSetup();renderStats();
 if(TEST){window.__HS={G:null,setAuto:function(v){AUTO=!!v},sim:simWin,exactSafe:exactSafe,keyOf:keyOf,cmpK:cmpK,calcScore:calcScore,newGame:newGame,fullDeck:fullDeck,get cur(){return G},SC:SC,baseFor:baseFor}}
-if(window.HubKit){board=HubKit.renderBoard($('rank'),{title:'\ud83c\udfc6 \ud799 \uc2a4\ud14c\uc774 \ub7ad\ud0b9',top:20});HubKit.moreGames($('more'))}
+if(window.HubKit){board=HubKit.renderBoard($('rank'),{title:'\ud83c\udfc6 \ud79b \uc2a4\ud14c\uc774 \ub7ad\ud0b9',top:20});HubKit.moreGames($('more'))}
 if(!TEST&&!ls('hs_seen')&&!stats().games){setTimeout(function(){},0)}
 })();
 
